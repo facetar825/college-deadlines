@@ -22,3 +22,103 @@
 
 Лишние поля запрещены. Ошибки содержат строку error. 400 означает ошибку данных, 404 — отсутствие записи. [Примеры запросов и ответов](testing.md).
 
+
+### GET /events
+
+Ответ HTTP 200
+
+~~~json
+{
+  "items": [
+    {
+      "id": 1,
+      "title": "Схема библиотеки",
+      "subject": "Базы данных",
+      "type": "assignment",
+      "dueAt": "2027-01-15T10:00:00Z",
+      "status": "open"
+    },
+    {
+      "id": 2,
+      "title": "Графы и деревья",
+      "subject": "Алгоритмы",
+      "type": "test",
+      "dueAt": "2027-01-19T09:00:00Z",
+      "status": "open"
+    },
+    {
+      "id": 3,
+      "title": "Защита проекта",
+      "subject": "Веб-разработка",
+      "type": "exam",
+      "dueAt": "2027-01-22T08:30:00Z",
+      "status": "done"
+    }
+  ]
+}
+~~~
+
+### GET /events/1
+
+Ответ HTTP 200
+
+~~~json
+{
+  "id": 1,
+  "title": "Схема библиотеки",
+  "subject": "Базы данных",
+  "type": "assignment",
+  "dueAt": "2027-01-15T10:00:00Z",
+  "status": "open"
+}
+~~~
+
+### POST /events
+
+Тело запроса
+
+~~~json
+{
+  "title": "Курсовая работа",
+  "subject": "Программирование",
+  "type": "assignment",
+  "dueAt": "2027-02-01T10:00:00Z"
+}
+~~~
+
+Ответ HTTP 201
+
+~~~json
+{
+  "id": 4,
+  "title": "Курсовая работа",
+  "subject": "Программирование",
+  "type": "assignment",
+  "dueAt": "2027-02-01T10:00:00Z",
+  "status": "open"
+}
+~~~
+
+### PATCH /events/4
+
+Тело запроса
+
+~~~json
+{
+  "status": "done",
+  "dueAt": "2027-02-03T11:00:00Z"
+}
+~~~
+
+Ответ HTTP 200
+
+~~~json
+{
+  "id": 4,
+  "title": "Курсовая работа",
+  "subject": "Программирование",
+  "type": "assignment",
+  "dueAt": "2027-02-03T11:00:00Z",
+  "status": "done"
+}
+~~~

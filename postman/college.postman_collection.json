@@ -36,6 +36,30 @@
             ]
           }
         }
+      ],
+      "response": [
+        {
+          "name": "Список",
+          "originalRequest": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"items\": [\n    {\n      \"id\": 1,\n      \"title\": \"Схема библиотеки\",\n      \"subject\": \"Базы данных\",\n      \"type\": \"assignment\",\n      \"dueAt\": \"2027-01-15T10:00:00Z\",\n      \"status\": \"open\"\n    },\n    {\n      \"id\": 2,\n      \"title\": \"Графы и деревья\",\n      \"subject\": \"Алгоритмы\",\n      \"type\": \"test\",\n      \"dueAt\": \"2027-01-19T09:00:00Z\",\n      \"status\": \"open\"\n    },\n    {\n      \"id\": 3,\n      \"title\": \"Защита проекта\",\n      \"subject\": \"Веб-разработка\",\n      \"type\": \"exam\",\n      \"dueAt\": \"2027-01-22T08:30:00Z\",\n      \"status\": \"done\"\n    }\n  ]\n}"
+        }
       ]
     },
     {
@@ -60,6 +84,30 @@
             ]
           }
         }
+      ],
+      "response": [
+        {
+          "name": "Поиск",
+          "originalRequest": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/1",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": 1,\n  \"title\": \"Схема библиотеки\",\n  \"subject\": \"Базы данных\",\n  \"type\": \"assignment\",\n  \"dueAt\": \"2027-01-15T10:00:00Z\",\n  \"status\": \"open\"\n}"
+        }
       ]
     },
     {
@@ -83,6 +131,30 @@
               "pm.test(\"HTTP 404\",()=>pm.response.to.have.status(404));"
             ]
           }
+        }
+      ],
+      "response": [
+        {
+          "name": "Нет события",
+          "originalRequest": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/999999",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"error\": \"Событие не найдено\"\n}"
         }
       ]
     },
@@ -114,6 +186,34 @@
             ]
           }
         }
+      ],
+      "response": [
+        {
+          "name": "Создание",
+          "originalRequest": {
+            "method": "POST",
+            "url": "{{baseUrl}}/events",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Курсовая работа\",\n  \"subject\": \"Программирование\",\n  \"type\": \"assignment\",\n  \"dueAt\": \"2027-02-01T10:00:00Z\"\n}"
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": 4,\n  \"title\": \"Курсовая работа\",\n  \"subject\": \"Программирование\",\n  \"type\": \"assignment\",\n  \"dueAt\": \"2027-02-01T10:00:00Z\",\n  \"status\": \"open\"\n}"
+        }
       ]
     },
     {
@@ -141,6 +241,34 @@
               "pm.test(\"HTTP 400\",()=>pm.response.to.have.status(400));"
             ]
           }
+        }
+      ],
+      "response": [
+        {
+          "name": "Нет названия",
+          "originalRequest": {
+            "method": "POST",
+            "url": "{{baseUrl}}/events",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"\",\n  \"subject\": \"Программирование\",\n  \"type\": \"assignment\",\n  \"dueAt\": \"2027-02-01T10:00:00Z\"\n}"
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"error\": \"Некорректные поля события\"\n}"
         }
       ]
     },
@@ -171,6 +299,34 @@
             ]
           }
         }
+      ],
+      "response": [
+        {
+          "name": "Изменение",
+          "originalRequest": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/events/{{id}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"done\",\n  \"dueAt\": \"2027-02-03T11:00:00Z\"\n}"
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": 4,\n  \"title\": \"Курсовая работа\",\n  \"subject\": \"Программирование\",\n  \"type\": \"assignment\",\n  \"dueAt\": \"2027-02-03T11:00:00Z\",\n  \"status\": \"done\"\n}"
+        }
       ]
     },
     {
@@ -195,6 +351,30 @@
               "pm.test(\"done\",()=>pm.expect(pm.response.json().status).to.eql(\"done\"));"
             ]
           }
+        }
+      ],
+      "response": [
+        {
+          "name": "Проверка",
+          "originalRequest": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/{{id}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": 4,\n  \"title\": \"Курсовая работа\",\n  \"subject\": \"Программирование\",\n  \"type\": \"assignment\",\n  \"dueAt\": \"2027-02-03T11:00:00Z\",\n  \"status\": \"done\"\n}"
         }
       ]
     },
@@ -224,6 +404,34 @@
             ]
           }
         }
+      ],
+      "response": [
+        {
+          "name": "Ошибка статуса",
+          "originalRequest": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/events/{{id}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"closed\"\n}"
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"error\": \"Некорректные поля события\"\n}"
+        }
       ]
     },
     {
@@ -251,6 +459,34 @@
               "pm.test(\"HTTP 404\",()=>pm.response.to.have.status(404));"
             ]
           }
+        }
+      ],
+      "response": [
+        {
+          "name": "Нет записи",
+          "originalRequest": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/events/999999",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"done\",\n  \"dueAt\": \"2027-02-03T11:00:00Z\"\n}"
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"error\": \"Событие не найдено\"\n}"
         }
       ]
     },
@@ -280,6 +516,34 @@
             ]
           }
         }
+      ],
+      "response": [
+        {
+          "name": "Несуществующая дата",
+          "originalRequest": {
+            "method": "POST",
+            "url": "{{baseUrl}}/events",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Курсовая работа\",\n  \"subject\": \"Программирование\",\n  \"type\": \"assignment\",\n  \"dueAt\": \"2027-02-30T12:00Z\"\n}"
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"error\": \"Некорректные поля события\"\n}"
+        }
       ]
     },
     {
@@ -304,6 +568,30 @@
               "pm.test(\"done\",()=>pm.expect(pm.response.json().status).to.eql(\"done\"));"
             ]
           }
+        }
+      ],
+      "response": [
+        {
+          "name": "Повторное чтение",
+          "originalRequest": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/{{id}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": 4,\n  \"title\": \"Курсовая работа\",\n  \"subject\": \"Программирование\",\n  \"type\": \"assignment\",\n  \"dueAt\": \"2027-02-03T11:00:00Z\",\n  \"status\": \"done\"\n}"
         }
       ]
     }

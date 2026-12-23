@@ -35,9 +35,11 @@ async function run(){
   if(code===201)exec.push('pm.collectionVariables.set("id",pm.response.json().id);','pm.test("open",()=>pm.expect(pm.response.json().status).to.eql("open"));')
   if(path.includes('{{id}}')&&code===200)exec.push('pm.test("done",()=>pm.expect(pm.response.json().status).to.eql("done"));')
   collection.item.push({name,request:{method,url:'{{baseUrl}}'+url,header:[{key:'Content-Type',value:'application/json'}],body:body?{mode:'raw',raw:JSON.stringify(body,null,2)}:undefined},event:[{listen:'test',script:{type:'text/javascript',exec}}]})
+  const entry=collection.item.at(-1)
+  entry.response=[{name,originalRequest:entry.request,status:res.statusText,code:res.status,header:[{key:'Content-Type',value:'application/json'}],body:JSON.stringify(json,null,2)}]
   log+='\n## '+name+' — '+method+' '+actual+'\n\n'+(body?'Запрос\n\n    '+JSON.stringify(body)+'\n\n':'')+'Ожидался '+code+', получен '+res.status+'\n\n    '+JSON.stringify(json,null,2).replaceAll('\n','\n    ')+'\n'
  }
- fs.writeFileSync('docs/testing.md',log)
+ fs.writeFileSync('docs/testing.md',log+fs.readFileSync('docs/client-tests.md','utf8'))
  fs.writeFileSync('postman/college.postman_collection.json',JSON.stringify(collection,null,2))
  console.log('OK',cases.length)
 }
