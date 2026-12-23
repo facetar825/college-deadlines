@@ -1,0 +1,40 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дедлайны колледжа</title>
+<style>
+body{background:#f2f5fa;color:#172541;font:16px system-ui;margin:6vh auto;padding:0 5%;max-width:950px}
+header,article{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+small{color:#485cb6;font-weight:bold;letter-spacing:2px}
+h1{margin:8px 0;font-size:clamp(25px,4vw,40px)}
+button{border:none;background:#354ebe;color:white;border-radius:10px;font:bold 16px system-ui;padding:13px 22px;cursor:pointer}
+article{background:white;border-radius:16px;padding:24px;margin:14px 0;border:1px solid #dfe5ef}
+strong{display:block;font-size:20px;margin-bottom:6px;color:#152343}
+section{flex:1;min-width:220px;color:#54637c}
+b{background:#fff1cf;color:#834600;border-radius:20px;padding:7px 14px;font-size:14px}
+.done{background:#daf6ed;color:#12654c}
+p{color:#50627a}
+</style>
+<header><div><small>УЧЕБНЫЙ КАЛЕНДАРЬ</small><h1>Дедлайны колледжа</h1></div><button onclick="refresh()">↻ Обновить</button></header>
+<p role="status"></p><main></main>
+<script>
+const list=document.querySelector('main'),note=document.querySelector('p'),btn=document.querySelector('button')
+function el(tag,text){const n=document.createElement(tag);n.textContent=text;return n}
+async function refresh(){
+ btn.disabled=true
+ note.textContent='Загрузка…'
+ try{
+  const res=await fetch('/events',{signal:AbortSignal.timeout(5000)})
+  if(!res.ok) throw Error()
+  const {items}=await res.json()
+  list.replaceChildren(...items.sort((a,b)=>Date.parse(a.dueAt)-Date.parse(b.dueAt)).map(e=>{
+   const row=el('article',''),info=el('section',''),badge=el('b',e.status==='done'?'Выполнено':'Открыто')
+   badge.className=e.status
+   info.append(el('strong',e.title),e.subject+' · '+({test:'Контрольная',exam:'Экзамен',assignment:'Задание'})[e.type])
+   row.append(info,new Date(e.dueAt).toLocaleString('ru-RU',{dateStyle:'medium',timeStyle:'short'}),badge)
+   return row
+  }))
+  note.textContent='Событий — '+items.length+' · Время местное'
+ }catch{note.textContent='Сервер недоступен. Проверьте подключение и нажмите «Обновить». Данные могут устареть.'}
+ finally{btn.disabled=false}
+}
+refresh()
+</script></html>
